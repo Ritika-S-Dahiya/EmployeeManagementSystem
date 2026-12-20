@@ -31,7 +31,16 @@ export default function Home() {
     e.preventDefault();
 
     if (!name.trim() || !email.trim() || !position.trim()) return;
+    const emailAlreadyExists = employees.some(
+  emp =>
+    emp.email.toLowerCase() === email.trim().toLowerCase() &&
+    emp.id !== editingId
+);
 
+if (emailAlreadyExists) {
+  window.alert("This email address is already registered!");
+  return;
+}
     if (editingId !== null) {
       setEmployees(employees.map(emp =>
         emp.id === editingId
